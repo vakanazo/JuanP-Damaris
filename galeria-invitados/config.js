@@ -4,5 +4,7 @@
 // No añadas claves privadas ni importes la configuración del álbum completo.
 window.GALLERY_CONFIG = {
   "imageKitEndpoint": "https://ik.imagekit.io/pablovakanazo1212/",
-  "photos": []
+  "photos": [
+        "boda-juan-pablo-damaris/IMG_5811.jpg"
+  ]
 };

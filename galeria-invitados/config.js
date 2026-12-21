@@ -10,8 +10,8 @@ window.GALLERY_CONFIG = {
             "boda-juan-pablo-damaris/IMG_5764.jpg",
             "boda-juan-pablo-damaris/IMG_5767.jpg",
             "boda-juan-pablo-damaris/IMG_5769.jpg",
-            "boda-juan-pablo-damaris/IMG_55771.jpg",
-            "boda-juan-pablo-damaris/IMG_55772.jpg",
+            "boda-juan-pablo-damaris/IMG_5771.jpg",
+            "boda-juan-pablo-damaris/IMG_5772.jpg",
             "boda-juan-pablo-damaris/IMG_5815.jpg",
             "boda-juan-pablo-damaris/IMG_5822.jpg",
   ]

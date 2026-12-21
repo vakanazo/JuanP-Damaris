@@ -14,5 +14,9 @@ window.GALLERY_CONFIG = {
             "boda-juan-pablo-damaris/IMG_5772.jpg",
             "boda-juan-pablo-damaris/IMG_5815.jpg",
             "boda-juan-pablo-damaris/IMG_5822.jpg",
+            "boda-juan-pablo-damaris/IMG_5855.jpg",
+            "boda-juan-pablo-damaris/IMG_5707.jpg",
+            "boda-juan-pablo-damaris/IMG_5711.jpg",
+            "boda-juan-pablo-damaris/IMG_5644.jpg",
   ]
 };

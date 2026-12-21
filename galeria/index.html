@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Nuestra boda | Juan Pablo &amp; Damarís</title>
+<style>
+:root{color-scheme:light;--paper:#faf7f2;--ink:#412f23;--muted:#796758;--accent:#8a674b;--line:#e2d7ca}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,a{touch-action:manipulation}button{font:inherit;cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #bc8554;outline-offset:4px}
+header{text-align:center;padding:clamp(48px,8vw,96px) 20px 34px}
+.eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin:0 0 19px}
+h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;font-size:clamp(2.4rem,6vw,4.75rem);margin:0;line-height:1.12}
+h1 span{font-style:italic;color:var(--accent)}.date{font-size:.86rem;letter-spacing:.13em;color:var(--muted);margin:21px 0 0}
+.rule{width:70px;height:1px;background:#c3a88d;margin:28px auto 18px}.intro{max-width:540px;margin:0 auto;line-height:1.65;color:var(--muted)}
+main{max-width:1320px;padding:0 clamp(14px,4vw,48px) 55px;margin:0 auto}
+.toolbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.toolbar a{text-decoration:none;border-bottom:1px solid #b09b85}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{display:block;border:0;padding:0;position:relative;overflow:hidden;background:#e9dfd4;border-radius:5px;aspect-ratio:4/5;color:#563e2d}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .24s ease}
+.tile:hover img{transform:scale(1.035)}.tile .failure{position:absolute;inset:0;display:grid;place-content:center;padding:12px;font-size:.83rem}
+.tile .failure[hidden]{display:none}.tile.failed img{visibility:hidden}
+.more{display:block;margin:30px auto 0;padding:13px 30px;border-radius:30px;background:var(--ink);color:#fff;border:0;min-height:46px}.more[hidden]{display:none}
+#status{color:var(--muted);text-align:center;margin:16px 0;min-height:1.3em;font-size:.9rem}
+footer{text-align:center;border-top:1px solid var(--line);padding:32px 15px;color:var(--muted);font-size:.8rem}
+footer strong{display:block;font:italic 1.6rem Georgia,serif;color:var(--ink);margin-bottom:8px}
+body.viewing{overflow:hidden}
+dialog.viewer{padding:0;margin:0;border:none;width:100%;height:100%;max-width:none;max-height:none;background:#141210;color:#fff}
+dialog.viewer[open]{display:flex;flex-direction:column}
+.viewer::backdrop{background:#141210}
+.viewer-top,.viewer-bottom{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 16px;flex-shrink:0}
+.viewer-top{padding-top:max(12px,env(safe-area-inset-top));}.viewer-bottom{padding-bottom:max(12px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap}
+.viewer-top button,.viewer-bottom a,.arrow{color:#fff;background:#36312e;border:1px solid #ffffff35;border-radius:30px;text-decoration:none;padding:10px 15px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.viewer-top button{font-size:1.25rem;min-width:44px}.stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;touch-action:pan-y}
+.stage img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+#viewer-status{position:relative;z-index:1;text-align:center;padding:10px 18px;background:#141210b0;border-radius:10px;pointer-events:none}
+#viewer-status:empty{display:none}.arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);font-size:1.6rem;width:48px;height:48px;padding:0}.prev{left:12px}.next{right:12px}.arrow:disabled{opacity:.3;cursor:default}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){header{padding-top:48px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.arrow{width:43px;height:43px;background:#1f1b18be}.prev{left:6px}.next{right:6px}.viewer-top,.viewer-bottom{padding-left:10px;padding-right:10px}}
+@media(prefers-reduced-motion:reduce){.tile img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">Nuestra boda</p>
+  <h1>Juan Pablo <span>&amp;</span> Damarís</h1>
+  <p class="date">12 · 12 · 2026</p>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="intro">Gracias por acompañarnos en uno de los días más especiales de nuestras vidas. Revive con nosotros estos recuerdos.</p>
+</header>
+<main>
+  <div class="toolbar"><span id="count">Cargando álbum…</span><a href="../">Volver a la invitación</a></div>
+  <div id="grid" class="grid" aria-label="Fotografías de nuestra boda"></div>
+  <button id="more" class="more" type="button" hidden>Ver más fotografías</button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <noscript>Activa JavaScript para abrir el álbum.</noscript>
+</main>
+<footer><strong>Con cariño, Juan Pablo y Damarís</strong>Gracias por ser parte de nuestra historia.</footer>
+<dialog id="viewer" class="viewer" aria-label="Fotografía ampliada">
+  <div class="viewer-top">
+    <span id="position" aria-live="polite"></span>
+    <button id="close" type="button" aria-label="Cerrar fotografía">✕</button>
+  </div>
+  <div id="stage" class="stage">
+    <img id="large" alt="">
+    <span id="viewer-status" role="status"></span>
+    <button id="prev" class="arrow prev" type="button" aria-label="Fotografía anterior">‹</button>
+    <button id="next" class="arrow next" type="button" aria-label="Fotografía siguiente">›</button>
+  </div>
+  <div class="viewer-bottom"><a id="original" target="_blank" rel="noopener noreferrer">Abrir original</a></div>
+</dialog>
+<script src="./config.js?v=1"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const grid = $('grid'), more = $('more'), status = $('status'), count = $('count');
+  const viewer = $('viewer'), stage = $('stage'), large = $('large');
+  const position = $('position'), viewStatus = $('viewer-status');
+  const prev = $('prev'), next = $('next'), original = $('original');
+  const config = window.GALLERY_CONFIG;
+  const batch = 24;
+  let photos = [], shown = 0, active = 0, failures = 0, opener = null, generation = 0;
+  const failuresSeen = new Set();
+  if (!config || typeof config.imageKitEndpoint !== 'string' || !Array.isArray(config.photos)) {
+    count.textContent = 'Álbum no disponible';
+    status.textContent = 'No se pudo cargar la configuración. Intenta recargar la página.';
+    return;
+  }
+  photos = [...new Set(config.photos.filter(p => typeof p === 'string' && p.trim()).map(p => p.trim()))];
+  if (!photos.length) {
+    count.textContent = '0 fotografías';
+    status.textContent = 'Todavía no hay fotografías disponibles.';
+    return;
+  }
+  const endpoint = config.imageKitEndpoint.replace(/\/+$/, '') + '/';
+  const url = (path, tr) => endpoint + path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/') + (tr ? '?tr=' + tr : '');
+  function report() {
+    count.textContent = `${shown} de ${photos.length} fotografías`;
+    status.textContent = failures ? `${failures} fotografía(s) no cargaron. Puedes intentar abrirlas o recargar la página.` : '';
+  }
+  function addBatch() {
+    const end = Math.min(shown + batch, photos.length);
+    const fragment = document.createDocumentFragment();
+    for (let i = shown; i < end; i++) {
+      const tile = document.createElement('button');
+      tile.type = 'button'; tile.className = 'tile'; tile.setAttribute('aria-label', `Abrir foto ${i + 1}`);
+      const img = document.createElement('img');
+      img.alt = `Fotografía ${i + 1} de la boda`; img.loading = i < 8 ? 'eager' : 'lazy'; img.decoding = 'async';
+      const error = document.createElement('span');
+      error.className = 'failure'; error.hidden = true; error.textContent = 'Foto no disponible';
+      img.addEventListener('error', () => {
+        tile.classList.add('failed'); error.hidden = false;
+        if (!failuresSeen.has(i)) { failuresSeen.add(i); failures++; report(); }
+      });
+      img.src = url(photos[i], 'w-600,q-75');
+      tile.append(img, error);
+      tile.addEventListener('click', () => open(i, tile));
+      fragment.append(tile);
+    }
+    grid.append(fragment); shown = end;
+    more.hidden = shown >= photos.length;
+    report();
+  }
+  function show(i) {
+    active = Math.max(0, Math.min(i, photos.length - 1));
+    const token = ++generation;
+    position.textContent = `${active + 1} / ${photos.length}`;
+    prev.disabled = active === 0; next.disabled = active === photos.length - 1;
+    const path = photos[active];
+    original.href = url(path);
+    large.removeAttribute('src'); large.alt = ''; large.style.visibility = 'hidden';
+    viewStatus.textContent = 'Cargando fotografía…';
+    const image = new Image();
+    image.onload = () => {
+      if (token !== generation) return;
+      large.src = image.src; large.alt = `Fotografía ${active + 1} de la boda`;
+      large.style.visibility = ''; viewStatus.textContent = '';
+    };
+    image.onerror = () => {
+      if (token !== generation) return;
+      viewStatus.textContent = 'No se pudo cargar la fotografía. Prueba abrir el original.';
+    };
+    image.src = url(path, 'w-1800,q-85');
+  }
+  function open(i, tile) {
+    opener = tile;
+    if (!viewer.open) { viewer.showModal(); document.body.classList.add('viewing'); }
+    show(i); $('close').focus();
+  }
+  $('close').addEventListener('click', () => viewer.close());
+  prev.addEventListener('click', () => show(active - 1));
+  next.addEventListener('click', () => show(active + 1));
+  viewer.addEventListener('close', () => {
+    generation++; document.body.classList.remove('viewing');
+    large.removeAttribute('src'); opener?.focus({preventScroll:true});
+  });
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); if (active > 0) show(active - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); if (active < photos.length - 1) show(active + 1); }
+  });
+  let touchX = null, touchY = null;
+  stage.addEventListener('touchstart', e => {touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;}, {passive:true});
+  stage.addEventListener('touchend', e => {
+    if(touchX===null) return;
+    const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+    touchX=touchY=null;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.4) {
+      if(dx<0 && active<photos.length-1)show(active+1);else if(dx>0 && active>0)show(active-1);
+    }
+  }, {passive:true});
+  stage.addEventListener('touchcancel',()=>{touchX=touchY=null;},{passive:true});
+  more.addEventListener('click', addBatch);
+  addBatch();
+})();
+</script>
+</body>
+</html>

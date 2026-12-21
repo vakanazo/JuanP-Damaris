@@ -1,0 +1,8 @@
+// Galería de invitados de Juan Pablo y Damarís.
+// Incluye únicamente las fotos que desean compartir con sus invitados.
+// Ejemplo de ruta: "boda-juan-pablo-damaris/NOMBRE-EXACTO.jpg"
+// No añadas claves privadas ni importes la configuración del álbum completo.
+window.GALLERY_CONFIG = {
+  "imageKitEndpoint": "https://ik.imagekit.io/pablovakanazo1212/",
+  "photos": []
+};
